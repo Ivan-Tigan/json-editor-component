@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Editor Web Component Demo</title>
+    <script src="json-editor.js"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin-bottom: 2rem;
+        }
+        .example {
+            margin-bottom: 3rem;
+        }
+        .example h2 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        json-editor {
+            display: block;
+            margin-bottom: 1rem;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>JSON Editor Web Component</h1>
+
+    <div class="example">
+        <h2>Basic Usage</h2>
+        <pre>&lt;json-editor name="data" mode="code"&gt;&lt;/json-editor&gt;</pre>
+        <json-editor name="data" mode="code"></json-editor>
+    </div>
+
+    <div class="example">
+        <h2>Tree Mode</h2>
+        <pre>&lt;json-editor name="data2" mode="tree"&gt;&lt;/json-editor&gt;</pre>
+        <json-editor name="data2" mode="tree"></json-editor>
+    </div>
+
+    <div class="example">
+        <h2>With Initial Value</h2>
+        <pre>&lt;json-editor name="data3" mode="code" value='{"name":"John","age":30}'&gt;&lt;/json-editor&gt;</pre>
+        <json-editor name="data3" mode="code" value='{"name":"John","age":30}'></json-editor>
+    </div>
+
+    <div class="example">
+        <h2>In a Form</h2>
+        <form id="testForm">
+            <json-editor name="formData" mode="code"></json-editor>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="formOutput"></div>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            document.getElementById('formOutput').innerHTML =
+                '<pre>' + JSON.stringify(Object.fromEntries(formData), null, 2) + '</pre>';
+        });
+    </script>
+</body>
+</html>
